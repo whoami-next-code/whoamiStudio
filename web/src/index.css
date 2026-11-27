@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --color-copper: #9f3e20;
+  --color-copper-deep: #7c3016;
+  --color-navy: #15399a;
+  --color-navy-deep: #0f2a6e;
+  --color-ink: #121a2e;
+  --color-paper: #f4f0e8;
+  --color-card: #fffcf8;
+  --color-soft: #ebe4d8;
+  --color-muted: #5a6472;
+  --color-line: #ddd3c4;
+  --color-gold: #c4a15a;
+}
+
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color-scheme: light;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-copper) 24%, white);
+  color: var(--color-ink);
+}
+
+.mesh-page {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -20%, rgba(21, 57, 154, 0.11), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(159, 62, 32, 0.09), transparent 50%),
+    linear-gradient(180deg, rgba(255, 252, 248, 0.6) 0%, var(--color-paper) 40%);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(125deg, #9f3e20 0%, #15399a 52%, #c4a15a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(21, 32, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 32, 51, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes drift {
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent, #c4a15a, #15399a, #9f3e20, transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: spin-beam 5s linear infinite;
+}
+
+@keyframes spin-beam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-beam::before {
+    animation: none;
+  }
+}
